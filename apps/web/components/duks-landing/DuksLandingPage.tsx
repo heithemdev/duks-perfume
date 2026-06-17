@@ -66,6 +66,40 @@ export function DuksLandingPage() {
   const submittedPhoneText =
     submittedPhone.trim().length > 0 ? submittedPhone.trim() : "رقمك";
 
+  const syncAmbientSound = useCallback(
+    (allowSound: boolean) => {
+      const taghitVideo = taghitVideoRef.current;
+      const barbajaniAudio = barbajaniAudioRef.current;
+
+      if (taghitVideo) {
+        taghitVideo.volume = 0.45;
+        taghitVideo.muted = !(allowSound && isTaghit);
+
+        if (isTaghit) {
+          void taghitVideo.play().catch(() => undefined);
+        } else {
+          taghitVideo.pause();
+        }
+      }
+
+      if (barbajaniAudio) {
+        barbajaniAudio.volume = 0.22;
+
+        if (!isTaghit && allowSound) {
+          void barbajaniAudio.play().catch(() => undefined);
+        } else {
+          barbajaniAudio.pause();
+        }
+      }
+    },
+    [isTaghit],
+  );
+
+  const primeSound = useCallback(() => {
+    setCanPlaySound(true);
+    syncAmbientSound(true);
+  }, [syncAmbientSound]);
+
   const clearOrderTimers = useCallback(() => {
     if (orderDoneTimeoutRef.current !== null) {
       window.clearTimeout(orderDoneTimeoutRef.current);
@@ -86,34 +120,27 @@ export function DuksLandingPage() {
   useEffect(() => clearOrderTimers, [clearOrderTimers]);
 
   useEffect(() => {
-    const taghitVideo = taghitVideoRef.current;
-    const barbajaniAudio = barbajaniAudioRef.current;
+    syncAmbientSound(canPlaySound);
+  }, [canPlaySound, syncAmbientSound]);
 
-    if (taghitVideo) {
-      taghitVideo.volume = 0.45;
-      taghitVideo.muted = !(canPlaySound && isTaghit);
+  useEffect(() => {
+    primeSound();
 
-      if (isTaghit) {
-        void taghitVideo.play().catch(() => undefined);
-      } else {
-        taghitVideo.pause();
-      }
-    }
+    const eventOptions: AddEventListenerOptions = { passive: true };
+    const unlockSound = () => primeSound();
 
-    if (barbajaniAudio) {
-      barbajaniAudio.volume = 0.22;
+    window.addEventListener("pointerdown", unlockSound, eventOptions);
+    window.addEventListener("touchstart", unlockSound, eventOptions);
+    window.addEventListener("keydown", unlockSound, eventOptions);
+    window.addEventListener("wheel", unlockSound, eventOptions);
 
-      if (!isTaghit && canPlaySound) {
-        void barbajaniAudio.play().catch(() => undefined);
-      } else {
-        barbajaniAudio.pause();
-      }
-    }
-  }, [canPlaySound, isTaghit]);
-
-  function primeSound() {
-    setCanPlaySound(true);
-  }
+    return () => {
+      window.removeEventListener("pointerdown", unlockSound);
+      window.removeEventListener("touchstart", unlockSound);
+      window.removeEventListener("keydown", unlockSound);
+      window.removeEventListener("wheel", unlockSound);
+    };
+  }, [primeSound]);
 
   function resetOrderAnimation() {
     clearOrderTimers();
