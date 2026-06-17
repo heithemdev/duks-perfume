@@ -44,7 +44,7 @@ export function DesktopHero({
     <section className="relative z-20 hidden min-h-screen lg:block">
       <div className="absolute right-8 top-7 z-30 h-28 w-52">
         <Image
-          src="/logo.png"
+          src="/logo.webp"
           alt="DUKS Parfums"
           fill
           priority

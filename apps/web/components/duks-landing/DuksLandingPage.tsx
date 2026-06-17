@@ -49,6 +49,7 @@ export function DuksLandingPage() {
   const orderDoneTimeoutRef = useRef<number | null>(null);
   const orderStartTimeoutRef = useRef<number | null>(null);
   const mobileMessageResetTimeoutRef = useRef<number | null>(null);
+  const barbajaniVideoRef = useRef<HTMLVideoElement | null>(null);
   const taghitVideoRef = useRef<HTMLVideoElement | null>(null);
   const barbajaniAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -68,8 +69,19 @@ export function DuksLandingPage() {
 
   const syncAmbientSound = useCallback(
     (allowSound: boolean) => {
+      const barbajaniVideo = barbajaniVideoRef.current;
       const taghitVideo = taghitVideoRef.current;
       const barbajaniAudio = barbajaniAudioRef.current;
+
+      if (barbajaniVideo) {
+        barbajaniVideo.muted = true;
+
+        if (!isTaghit) {
+          void barbajaniVideo.play().catch(() => undefined);
+        } else {
+          barbajaniVideo.pause();
+        }
+      }
 
       if (taghitVideo) {
         taghitVideo.volume = 0.45;
@@ -322,6 +334,7 @@ export function DuksLandingPage() {
     >
       <HeroBackground
         barbajaniAudioRef={barbajaniAudioRef}
+        barbajaniVideoRef={barbajaniVideoRef}
         canPlaySound={canPlaySound}
         isTaghit={isTaghit}
         taghitVideoRef={taghitVideoRef}

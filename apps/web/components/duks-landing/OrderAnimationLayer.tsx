@@ -40,7 +40,7 @@ export function OrderAnimationLayer({
           {orderedProduct.id === "barbajani" ? (
             <>
               <Image
-                src="/top-cutout.png"
+                src="/top-cutout.webp"
                 alt=""
                 width={1086}
                 height={1448}
@@ -49,7 +49,7 @@ export function OrderAnimationLayer({
                 className="duks-order-top"
               />
               <Image
-                src="/bottom-cutout.png"
+                src="/bottom-cutout.webp"
                 alt=""
                 width={1448}
                 height={1086}

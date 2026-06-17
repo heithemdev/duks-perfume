@@ -55,7 +55,7 @@ export function MobileHero({
 
         <div className="relative h-16 w-28 shrink-0">
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt="DUKS Parfums"
             fill
             priority

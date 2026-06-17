@@ -5,6 +5,7 @@ import { cn } from "./utils";
 
 type HeroBackgroundProps = {
   barbajaniAudioRef: RefObject<HTMLAudioElement | null>;
+  barbajaniVideoRef: RefObject<HTMLVideoElement | null>;
   canPlaySound: boolean;
   isTaghit: boolean;
   taghitVideoRef: RefObject<HTMLVideoElement | null>;
@@ -12,6 +13,7 @@ type HeroBackgroundProps = {
 
 export function HeroBackground({
   barbajaniAudioRef,
+  barbajaniVideoRef,
   canPlaySound,
   isTaghit,
   taghitVideoRef,
@@ -29,6 +31,7 @@ export function HeroBackground({
       />
 
       <video
+        ref={barbajaniVideoRef}
         aria-hidden="true"
         className={cn(
           "absolute inset-0 h-full w-full object-cover transition-opacity duration-700",
@@ -38,9 +41,10 @@ export function HeroBackground({
         muted
         loop
         playsInline
-        preload="metadata"
+        poster="/background-barbajani-poster.webp"
+        preload={isTaghit ? "metadata" : "auto"}
       >
-        <source src="/background%20barbajani.mp4" type="video/mp4" />
+        <source src="/background-barbajani-optimized.mp4" type="video/mp4" />
       </video>
 
       <video
@@ -54,13 +58,14 @@ export function HeroBackground({
         muted={!canPlaySound || !isTaghit}
         loop
         playsInline
-        preload="metadata"
+        poster="/background-taghit-poster.webp"
+        preload={isTaghit ? "auto" : "metadata"}
       >
-        <source src="/background taghit.mp4" type="video/mp4" />
+        <source src="/background-taghit-optimized.mp4" type="video/mp4" />
       </video>
 
       <Image
-        src="/sandy.png"
+        src="/sandy.webp"
         alt=""
         fill
         priority
@@ -72,7 +77,12 @@ export function HeroBackground({
         )}
       />
 
-      <audio ref={barbajaniAudioRef} src="/barbajani.mp3" loop preload="auto" />
+      <audio
+        ref={barbajaniAudioRef}
+        src="/barbajani-ambient.m4a"
+        loop
+        preload="auto"
+      />
 
       <div
         aria-hidden="true"

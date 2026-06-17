@@ -11,7 +11,7 @@ export const products: Record<ProductId, Product> = {
     description:
       "ريحة فاكهية، حلوة ومنعشة، داخلة بلمسة خشبية دافئة. عطر يخدم في النهار، في الليل، وفي الخرجات اللي تحب ريحتك تبقى فيها حاضرة بلا ما تكون ثقيلة.",
     cta: "اطلب بربجاني الآن",
-    image: "/barbajani.png",
+    image: "/barbajani.webp",
     alt: "قارورة عطر بربجاني من DUKS Parfums",
     imageClassName:
       "h-[330px] w-[210px] sm:h-[430px] sm:w-[270px] lg:h-[min(76vh,690px)] lg:w-[min(34vw,470px)]",
@@ -29,7 +29,7 @@ export const products: Record<ProductId, Product> = {
     description:
       "ريحة دافئة وهادية بطابع رملي أنيق. معمولة للي يحب عطر ثابت، رجولي، ومختلف بلا ما يكون مزعج.",
     cta: "اطلب تاغيت الآن",
-    image: "/taghit.png",
+    image: "/taghit.webp",
     alt: "قارورة عطر تاغيت من DUKS Parfums",
     imageClassName:
       "h-[320px] w-[205px] sm:h-[420px] sm:w-[270px] lg:h-[min(74vh,670px)] lg:w-[min(33vw,455px)]",
