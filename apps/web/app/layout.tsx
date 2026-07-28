@@ -8,8 +8,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "web name",
-  description: "web description",
+  title: "DUKS Parfums | عطور جزائرية بهوية استثنائية",
+  description:
+    "اكتشف تاغيت وبربجاني من DUKS Parfums — عطور جزائرية فاخرة بحضور يدوم.",
 };
 
 interface RootLayoutProps {
@@ -18,8 +19,29 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="ar" dir="rtl">
+      <head>
+        <link
+          rel="preload"
+          href="/barbajani.webp"
+          as="image"
+          type="image/webp"
+        />
+        <link rel="preload" href="/taghit.webp" as="image" type="image/webp" />
+        <link
+          rel="preload"
+          href="/top-cutout.webp"
+          as="image"
+          type="image/webp"
+        />
+        <link
+          rel="preload"
+          href="/bottom-cutout.webp"
+          as="image"
+          type="image/webp"
+        />
+      </head>
+      <body className="m-0 bg-[#062c3d]">{children}</body>
     </html>
   );
 }

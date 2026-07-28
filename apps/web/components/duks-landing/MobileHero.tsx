@@ -5,6 +5,7 @@ import { kufi } from "./fonts";
 import { OrderForm, type OrderFormProps } from "./OrderForm";
 import { ProductBottle } from "./ProductBottle";
 import { ProductIndicatorDots } from "./ProductControls";
+import { ScentNotes } from "./ScentNotes";
 import { ContactPhoneLink, SocialLinks } from "./SocialLinks";
 import type { OrderAnimationState, Product, ProductId } from "./types";
 import { cn } from "./utils";
@@ -135,6 +136,8 @@ export function MobileHero({
         <p className="mt-4 text-base font-medium leading-7 text-white/86 drop-shadow-[0_8px_24px_rgba(0,0,0,0.32)]">
           {activeProduct.description}
         </p>
+
+        <ScentNotes product={activeProduct} />
 
         <button
           type="button"

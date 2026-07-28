@@ -62,7 +62,9 @@ export function ProductBottle({
                   src={product.image}
                   alt={product.alt}
                   fill
-                  priority={product.id === "barbajani"}
+                  priority
+                  fetchPriority="high"
+                  unoptimized
                   draggable={false}
                   sizes={mode === "desktop" ? "34vw" : "52vw"}
                   className="object-contain"

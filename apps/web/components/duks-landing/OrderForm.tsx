@@ -2,6 +2,7 @@ import { ShoppingBag } from "lucide-react";
 import type { FormEvent } from "react";
 
 import { deliveryOptions, wilayaOptions, type WilayaName } from "./data";
+import { CustomSelect } from "./CustomSelect";
 import { kufi } from "./fonts";
 import type { DeliveryType, Product, ViewMode } from "./types";
 import { cn } from "./utils";
@@ -10,8 +11,6 @@ const fieldLabelClassName = "block text-sm font-bold text-white/82";
 
 const fieldClassName =
   "mt-2 h-12 w-full rounded-lg border border-white/30 bg-black/14 px-4 text-base font-medium text-white outline-none transition placeholder:text-white/45 focus:border-white/80 focus:bg-black/20 focus:ring-2 focus:ring-white/20";
-
-const selectClassName = `${fieldClassName} cursor-pointer appearance-none pl-10`;
 
 export type OrderFormProps = {
   activeProduct: Product;
@@ -98,6 +97,8 @@ export function OrderForm({
           <input
             name="fullName"
             type="text"
+            required
+            minLength={2}
             autoComplete="name"
             placeholder="اكتب اسمك الكامل"
             className={fieldClassName}
@@ -110,62 +111,41 @@ export function OrderForm({
             name="mobile"
             type="tel"
             inputMode="tel"
+            required
+            minLength={10}
+            maxLength={10}
+            pattern="0[5-7][0-9]{8}"
+            title="أدخل رقم هاتف جزائري من 10 أرقام"
             autoComplete="tel"
             value={phone}
             onChange={(event) => onPhoneChange(event.currentTarget.value)}
-            placeholder="0794 20 66 55"
+            placeholder="05 / 06 / 07 — 10 أرقام"
             className={fieldClassName}
           />
         </label>
 
         <label className={fieldLabelClassName}>
           الولاية
-          <span className="relative block">
-            <select
-              name="wilaya"
-              value={selectedWilaya}
-              onChange={(event) =>
-                onWilayaChange(event.currentTarget.value as WilayaName)
-              }
-              className={selectClassName}
-            >
-              {wilayaOptions.map((wilaya) => (
-                <option key={wilaya} value={wilaya}>
-                  {wilaya}
-                </option>
-              ))}
-            </select>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-1/2 mt-1 -translate-y-1/2 text-sm text-white/70"
-            >
-              v
-            </span>
-          </span>
+          <CustomSelect
+            ariaLabel="اختر الولاية"
+            isTaghit={isTaghit}
+            name="wilaya"
+            options={wilayaOptions}
+            value={selectedWilaya}
+            onChange={(value) => onWilayaChange(value as WilayaName)}
+          />
         </label>
 
         <label className={fieldLabelClassName}>
           البلدية
-          <span className="relative block">
-            <select
-              name="commune"
-              value={selectedCommune}
-              onChange={(event) => onCommuneChange(event.currentTarget.value)}
-              className={selectClassName}
-            >
-              {availableCommunes.map((commune) => (
-                <option key={commune} value={commune}>
-                  {commune}
-                </option>
-              ))}
-            </select>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-1/2 mt-1 -translate-y-1/2 text-sm text-white/70"
-            >
-              v
-            </span>
-          </span>
+          <CustomSelect
+            ariaLabel="اختر البلدية"
+            isTaghit={isTaghit}
+            name="commune"
+            options={availableCommunes}
+            value={selectedCommune}
+            onChange={onCommuneChange}
+          />
         </label>
 
         <div className={fieldLabelClassName}>

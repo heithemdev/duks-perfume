@@ -19,6 +19,13 @@ export type Product = {
   headline: string;
   description: string;
   cta: string;
+  noteImage: string;
+  notes: Array<{
+    stage: "top" | "heart" | "base";
+    label: string;
+    caption: string;
+    ingredients: string[];
+  }>;
   image: string;
   alt: string;
   imageClassName: string;

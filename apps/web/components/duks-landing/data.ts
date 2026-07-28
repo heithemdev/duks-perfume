@@ -11,6 +11,40 @@ export const products: Record<ProductId, Product> = {
     description:
       "ريحة فاكهية، حلوة ومنعشة، داخلة بلمسة خشبية دافئة. عطر يخدم في النهار، في الليل، وفي الخرجات اللي تحب ريحتك تبقى فيها حاضرة بلا ما تكون ثقيلة.",
     cta: "اطلب بربجاني الآن",
+    noteImage: "/notes-barbajani.webp",
+    notes: [
+      {
+        stage: "top",
+        label: "المقدمة",
+        caption: "أول انطباع",
+        ingredients: [
+          "التوت الأحمر",
+          "الخوخ",
+          "فاكهة العاطفة",
+          "رمل دافئ",
+          "الإجاص",
+          "الكاسيس الأسود",
+        ],
+      },
+      {
+        stage: "heart",
+        label: "القلب",
+        caption: "روح العطر",
+        ingredients: ["زنبق الوادي"],
+      },
+      {
+        stage: "base",
+        label: "القاعدة",
+        caption: "الأثر الباقي",
+        ingredients: [
+          "الفانيليا",
+          "خشب الصندل",
+          "الهليوتروبين",
+          "المسك",
+          "الباتشولي",
+        ],
+      },
+    ],
     image: "/barbajani.webp",
     alt: "قارورة عطر بربجاني من DUKS Parfums",
     imageClassName:
@@ -29,6 +63,27 @@ export const products: Record<ProductId, Product> = {
     description:
       "ريحة دافئة وهادية بطابع رملي أنيق. معمولة للي يحب عطر ثابت، رجولي، ومختلف بلا ما يكون مزعج.",
     cta: "اطلب تاغيت الآن",
+    noteImage: "/notes-taghit.webp",
+    notes: [
+      {
+        stage: "top",
+        label: "المقدمة",
+        caption: "انتعاش وتميّز",
+        ingredients: ["البرغموت الصقلي", "الفلفل الوردي", "الخزامى"],
+      },
+      {
+        stage: "heart",
+        label: "القلب",
+        caption: "فخامة شرقية",
+        ingredients: ["العود", "البخور الأبيض", "إكليل الجبل"],
+      },
+      {
+        stage: "base",
+        label: "القاعدة",
+        caption: "عمق وثبات",
+        ingredients: ["الجلد", "المسك", "الفيتيفر الهايتي"],
+      },
+    ],
     image: "/taghit.webp",
     alt: "قارورة عطر تاغيت من DUKS Parfums",
     imageClassName:

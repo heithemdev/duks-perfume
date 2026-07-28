@@ -5,6 +5,7 @@ import { kufi } from "./fonts";
 import { OrderForm, type OrderFormProps } from "./OrderForm";
 import { ProductBottle } from "./ProductBottle";
 import { ProductSelectorButtons } from "./ProductControls";
+import { ScentNotes } from "./ScentNotes";
 import { ContactPhoneLink, SocialLinks } from "./SocialLinks";
 import type { OrderAnimationState, Product, ProductId } from "./types";
 import { cn, formatDa } from "./utils";
@@ -147,6 +148,8 @@ export function DesktopHero({
               <p className="mt-5 min-h-[8rem] text-xl leading-8 text-white/86 drop-shadow-[0_8px_24px_rgba(0,0,0,0.28)]">
                 {activeProduct.description}
               </p>
+
+              <ScentNotes product={activeProduct} />
 
               <button
                 type="button"

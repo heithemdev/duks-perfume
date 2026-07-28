@@ -26,6 +26,11 @@ export function OrderAnimationLayer({
     return null;
   }
 
+  const successMessage =
+    orderedProduct.id === "taghit"
+      ? "فخامة الصحراء راهي جاية ليك"
+      : "ريحة الخلوي راهي جاية ليك";
+
   return (
     <div
       aria-hidden={orderAnimationState === "closing"}
@@ -44,6 +49,9 @@ export function OrderAnimationLayer({
                 alt=""
                 width={1086}
                 height={1448}
+                priority
+                fetchPriority="high"
+                unoptimized
                 draggable={false}
                 sizes="(min-width: 1024px) 30vw, 58vw"
                 className="duks-order-top"
@@ -53,6 +61,9 @@ export function OrderAnimationLayer({
                 alt=""
                 width={1448}
                 height={1086}
+                priority
+                fetchPriority="high"
+                unoptimized
                 draggable={false}
                 sizes="(min-width: 1024px) 29vw, 56vw"
                 className="duks-order-bottom"
@@ -64,6 +75,9 @@ export function OrderAnimationLayer({
               alt=""
               width={900}
               height={1400}
+              priority
+              fetchPriority="high"
+              unoptimized
               draggable={false}
               sizes="(min-width: 1024px) 29vw, 56vw"
               className="duks-order-single"
@@ -88,7 +102,7 @@ export function OrderAnimationLayer({
             />
           </span>
 
-          <span>ريحة الخلوي راهي جاية ليك</span>
+          <span>{successMessage}</span>
 
           <span className="max-w-[320px] text-base font-bold leading-7 text-white/84">
             راح نتصلو بيك على: <span dir="ltr">{submittedPhoneText}</span> باش
@@ -113,7 +127,7 @@ export function OrderAnimationLayer({
             />
           </span>
 
-          <span>ريحة الخلوي راهي جاية ليك</span>
+          <span>{successMessage}</span>
         </div>
       )}
     </div>

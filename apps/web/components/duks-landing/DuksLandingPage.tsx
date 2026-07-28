@@ -52,6 +52,7 @@ export function DuksLandingPage() {
   const barbajaniVideoRef = useRef<HTMLVideoElement | null>(null);
   const taghitVideoRef = useRef<HTMLVideoElement | null>(null);
   const barbajaniAudioRef = useRef<HTMLAudioElement | null>(null);
+  const preloadedOrderImagesRef = useRef<HTMLImageElement[]>([]);
 
   const activeProduct = products[activeId];
   const orderedProduct = orderedProductId
@@ -153,6 +154,28 @@ export function DuksLandingPage() {
       window.removeEventListener("wheel", unlockSound);
     };
   }, [primeSound]);
+
+  useEffect(() => {
+    const sources = [
+      "/barbajani.webp",
+      "/taghit.webp",
+      "/top-cutout.webp",
+      "/bottom-cutout.webp",
+    ];
+
+    preloadedOrderImagesRef.current = sources.map((source) => {
+      const image = new window.Image();
+      image.decoding = "async";
+      image.fetchPriority = "high";
+      image.src = source;
+      void image.decode().catch(() => undefined);
+      return image;
+    });
+
+    return () => {
+      preloadedOrderImagesRef.current = [];
+    };
+  }, []);
 
   function resetOrderAnimation() {
     clearOrderTimers();
@@ -280,6 +303,20 @@ export function DuksLandingPage() {
     );
   }
 
+  function updatePhone(nextPhone: string) {
+    const digits = nextPhone.replace(/\D/g, "").slice(0, 10);
+
+    if (digits.length === 1 && digits !== "0") {
+      return;
+    }
+
+    if (digits.length >= 2 && !/^0[567]/.test(digits)) {
+      return;
+    }
+
+    setPhone(digits);
+  }
+
   function updateWilaya(nextWilaya: WilayaName) {
     setSelectedWilaya(nextWilaya);
     setSelectedCommune(communeOptions[nextWilaya][0] ?? "");
@@ -312,7 +349,7 @@ export function DuksLandingPage() {
     },
     onCommuneChange: setSelectedCommune,
     onDeliveryTypeChange: setDeliveryType,
-    onPhoneChange: setPhone,
+    onPhoneChange: updatePhone,
     onQuantityChange: updateQuantity,
     onSubmit: playOrderAnimation,
     onWilayaChange: updateWilaya,
